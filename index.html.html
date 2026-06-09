@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تعلم اليابانية | من إنتاج سمير</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --paper: #ffffff;
+      --line: #d8dde7;
+      --soft: #f5f7fb;
+      --red: #d94848;
+      --red-dark: #b93030;
+      --teal: #087f8c;
+      --teal-soft: #e6f6f8;
+      --gold: #e8a317;
+      --green: #258a5c;
+      --shadow: 0 18px 44px rgba(23, 32, 51, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(245, 247, 251, 0.94), rgba(245, 247, 251, 1)),
+        radial-gradient(circle at 8% 12%, rgba(217, 72, 72, 0.14), transparent 28%),
+        radial-gradient(circle at 92% 18%, rgba(8, 127, 140, 0.13), transparent 30%);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app-shell {
+      width: min(1240px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 22px 0 36px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 0;
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(217, 72, 72, 0.35);
+      border-radius: var(--radius);
+      color: var(--red-dark);
+      background: linear-gradient(145deg, #fff, #fdeeee);
+      font-weight: 900;
+      font-size: 22px;
+      box-shadow: 0 12px 26px rgba(217, 72, 72, 0.14);
+    }
+
+    .brand-title {
+      display: grid;
+      gap: 2px;
+    }
+
+    .brand-title strong {
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .brand-title span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding: 4px;
+      border: 1px solid rgba(216, 221, 231, 0.72);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: 0 10px 30px rgba(23, 32, 51, 0.06);
+    }
+
+    .nav-pills a {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      border-radius: 6px;
+      color: #344054;
+      font-size: 14px;
+      transition: 0.2s ease;
+    }
+
+    .nav-pills a:hover,
+    .nav-pills a:focus-visible {
+      color: var(--red-dark);
+      background: #fff1f1;
+      outline: none;
+    }
+
+    .credit-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 9px 13px;
+      border: 1px solid rgba(8, 127, 140, 0.2);
+      border-radius: var(--radius);
+      color: var(--teal);
+      background: var(--teal-soft);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(380px, 0.85fr);
+      gap: 22px;
+      align-items: stretch;
+      margin-top: 10px;
+    }
+
+    .hero-main,
+    .visual-scene,
+    .panel {
+      border: 1px solid rgba(216, 221, 231, 0.78);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-main {
+      display: grid;
+      gap: 24px;
+      padding: clamp(22px, 4vw, 42px);
+      min-height: 420px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 30px;
+      padding: 5px 10px;
+      border: 1px solid rgba(217, 72, 72, 0.22);
+      border-radius: 6px;
+      color: var(--red-dark);
+      background: #fff1f1;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 780px;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 700px;
+      color: #475467;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 15px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 800;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 22px rgba(23, 32, 51, 0.16);
+      outline: none;
+    }
+
+    .btn.primary {
+      background: var(--red);
+    }
+
+    .btn.primary:hover,
+    .btn.primary:focus-visible {
+      background: var(--red-dark);
+    }
+
+    .btn.secondary {
+      border-color: var(--line);
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-self: end;
+    }
+
+    .stat {
+      min-height: 92px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--red-dark);
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .visual-scene {
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+      padding: 14px;
+      background: #101828;
+    }
+
+    #japanScene {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 392px;
+      border-radius: 6px;
+      background: #eaf4f8;
+    }
+
+    .scene-badge {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      display: grid;
+      gap: 2px;
+      min-width: 162px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: var(--radius);
+      color: #fff;
+      background: rgba(16, 24, 40, 0.74);
+      backdrop-filter: blur(14px);
+    }
+
+    .scene-badge strong {
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .scene-badge span {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+    }
+
+    .section {
+      margin-top: 24px;
+      scroll-margin-top: 88px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.2;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .lesson-card {
+      display: grid;
+      gap: 14px;
+      min-height: 230px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(23, 32, 51, 0.07);
+    }
+
+    .lesson-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lesson-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius);
+      color: var(--red-dark);
+      background: #fff1f1;
+      font-weight: 900;
+      font-size: 24px;
+    }
+
+    .level-tag {
+      padding: 5px 8px;
+      border-radius: 6px;
+      color: var(--teal);
+      background: var(--teal-soft);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .lesson-card h3 {
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .lesson-card p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .progress-wrap {
+      display: grid;
+      gap: 7px;
+      margin-top: auto;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      color: #475467;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      overflow: hidden;
+      height: 8px;
+      border-radius: 999px;
+      background: #eceff5;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+    }
+
+    .learning-board {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 14px;
+    }
+
+    .panel {
+      padding: 18px;
+    }
+
+    .panel h2 {
+      margin-bottom: 12px;
+      font-size: 24px;
+    }
+
+    .segmented {
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(110px, 1fr));
+      gap: 4px;
+      width: min(100%, 310px);
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f0f3f8;
+    }
+
+    .segmented button {
+      min-height: 38px;
+      border: 0;
+      border-radius: 6px;
+      color: #475467;
+      background: transparent;
+      font-weight: 800;
+    }
+
+    .segmented button.active {
+      color: var(--red-dark);
+      background: #fff;
+      box-shadow: 0 8px 16px rgba(23, 32, 51, 0.08);
+    }
+
+    .kana-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kana-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(58px, 1fr));
+      gap: 8px;
+    }
+
+    .kana-tile {
+      display: grid;
+      place-items: center;
+      gap: 4px;
+      min-height: 86px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      transition: 0.2s ease;
+    }
+
+    .kana-tile:hover,
+    .kana-tile:focus-visible {
+      border-color: rgba(217, 72, 72, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 18px rgba(23, 32, 51, 0.1);
+      outline: none;
+    }
+
+    .kana-char {
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .kana-romaji {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .phrase-card {
+      display: grid;
+      gap: 14px;
+      min-height: 100%;
+    }
+
+    .phrase-display {
+      display: grid;
+      align-content: center;
+      gap: 10px;
+      min-height: 205px;
+      padding: 20px;
+      border: 1px solid rgba(8, 127, 140, 0.2);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(230, 246, 248, 0.92), rgba(255, 255, 255, 0.96)),
+        linear-gradient(90deg, transparent, rgba(217, 72, 72, 0.08));
+    }
+
+    .phrase-jp {
+      direction: ltr;
+      text-align: right;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.1;
+    }
+
+    .phrase-romaji {
+      direction: ltr;
+      color: var(--teal);
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .phrase-ar {
+      color: #475467;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .phrase-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-input,
+    .filter-select {
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    .search-input {
+      flex: 1 1 360px;
+      min-width: 180px;
+      padding: 10px 13px;
+    }
+
+    .filter-select {
+      flex: 0 0 190px;
+      padding: 10px 12px;
+    }
+
+    .search-input:focus,
+    .filter-select:focus {
+      border-color: rgba(8, 127, 140, 0.48);
+      box-shadow: 0 0 0 4px rgba(8, 127, 140, 0.1);
+    }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .word-card {
+      display: grid;
+      gap: 9px;
+      min-height: 148px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 9px 18px rgba(23, 32, 51, 0.06);
+    }
+
+    .word-jp {
+      direction: ltr;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .word-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .word-ar {
+      color: #344054;
+      line-height: 1.6;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      min-height: 120px;
+      padding: 24px;
+      border: 1px dashed rgba(102, 112, 133, 0.42);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.72);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .trainer-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.86fr) minmax(320px, 1.14fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .study-notes {
+      display: grid;
+      gap: 10px;
+    }
+
+    .study-note {
+      display: grid;
+      gap: 6px;
+      min-height: 86px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .study-note strong {
+      color: var(--red-dark);
+      font-size: 16px;
+    }
+
+    .study-note span {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .flashcard {
+      position: relative;
+      display: grid;
+      width: 100%;
+      min-height: 320px;
+      padding: 0;
+      border: 1px solid rgba(217, 72, 72, 0.24);
+      border-radius: var(--radius);
+      color: var(--ink);
+      background:
+        linear-gradient(135deg, #fff, #fff7f7 58%, #e6f6f8);
+      box-shadow: 0 16px 34px rgba(23, 32, 51, 0.1);
+      overflow: hidden;
+      text-align: inherit;
+    }
+
+    .flashcard::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .flash-face {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 13px;
+      min-height: 320px;
+      padding: 34px 24px;
+    }
+
+    .flash-back {
+      display: none;
+    }
+
+    .flashcard.show-back .flash-front {
+      display: none;
+    }
+
+    .flashcard.show-back .flash-back {
+      display: grid;
+    }
+
+    .flash-jp {
+      direction: ltr;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
+      font-size: clamp(54px, 8vw, 92px);
+      line-height: 1;
+    }
+
+    .flash-romaji {
+      direction: ltr;
+      color: var(--teal);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .flash-meaning {
+      color: #344054;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+
+    .flash-hint {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .flash-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .grammar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grammar-card {
+      display: grid;
+      gap: 10px;
+      min-height: 198px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 9px 18px rgba(23, 32, 51, 0.06);
+    }
+
+    .grammar-symbol {
+      direction: ltr;
+      color: var(--red-dark);
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .grammar-card h3 {
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .grammar-card p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .grammar-example {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #edf0f6;
+      color: #344054;
+      line-height: 1.7;
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 14px;
+    }
+
+    .quiz-card {
+      display: grid;
+      gap: 16px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(23, 32, 51, 0.07);
+    }
+
+    .quiz-question {
+      display: grid;
+      gap: 8px;
+      min-height: 126px;
+      align-content: center;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: #f7f9fc;
+      border: 1px solid var(--line);
+    }
+
+    .quiz-question .jp {
+      direction: ltr;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
+      font-size: clamp(36px, 5vw, 54px);
+      line-height: 1.1;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .answer-btn {
+      min-height: 54px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--ink);
+      background: #fff;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .answer-btn:hover,
+    .answer-btn:focus-visible {
+      border-color: rgba(8, 127, 140, 0.45);
+      background: var(--teal-soft);
+      outline: none;
+    }
+
+    .answer-btn.correct {
+      border-color: rgba(37, 138, 92, 0.55);
+      color: var(--green);
+      background: #eaf7f0;
+    }
+
+    .answer-btn.wrong {
+      border-color: rgba(217, 72, 72, 0.55);
+      color: var(--red-dark);
+      background: #fff1f1;
+    }
+
+    .score-panel {
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      min-height: 100%;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(23, 32, 51, 0.07);
+    }
+
+    .score-number {
+      color: var(--red-dark);
+      font-size: 52px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .score-meta {
+      display: grid;
+      gap: 6px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #f7f9fc;
+      color: #344054;
+      line-height: 1.6;
+    }
+
+    .score-meta strong {
+      color: var(--teal);
+    }
+
+    .plan-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 14px;
+      border: 1px solid rgba(8, 127, 140, 0.2);
+      border-radius: var(--radius);
+      background: var(--teal-soft);
+    }
+
+    .plan-summary strong {
+      color: var(--teal);
+      font-size: 18px;
+    }
+
+    .plan-summary span {
+      color: #475467;
+      line-height: 1.6;
+    }
+
+    .daily-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .daily-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .daily-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--red);
+    }
+
+    .daily-item label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #344054;
+      font-weight: 750;
+      line-height: 1.5;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 28px;
+      padding: 18px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer strong {
+      color: var(--red-dark);
+    }
+
+    [lang="ja"] {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    @media (max-width: 1040px) {
+      .topbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .nav-pills {
+        justify-content: start;
+      }
+
+      .hero,
+      .learning-board,
+      .trainer-layout,
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .grid,
+      .word-grid,
+      .grammar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .visual-scene,
+      .hero-main {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .app-shell {
+        width: min(100% - 20px, 1240px);
+        padding-top: 12px;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .hero-main,
+      .panel,
+      .quiz-card,
+      .score-panel {
+        padding: 14px;
+      }
+
+      .hero-stats,
+      .grid,
+      .word-grid,
+      .grammar-grid,
+      .answers {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-row {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .filter-select {
+        flex-basis: auto;
+        width: 100%;
+      }
+
+      .plan-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .kana-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .segmented {
+        width: 100%;
+      }
+
+      .kana-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .footer {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="تعلم اليابانية">
+        <span class="brand-mark" lang="ja">日</span>
+        <span class="brand-title">
+          <strong>تعلم اليابانية</strong>
+          <span>Nihongo Studio</span>
+        </span>
+      </a>
+
+      <nav class="nav-pills" aria-label="أقسام الموقع">
+        <a href="#lessons">الدروس</a>
+        <a href="#kana">الكانا</a>
+        <a href="#words">الكلمات</a>
+        <a href="#trainer">البطاقات</a>
+        <a href="#grammar">القواعد</a>
+        <a href="#quiz">الاختبار</a>
+        <a href="#plan">الخطة</a>
+      </nav>
+
+      <span class="credit-pill">من إنتاج سمير</span>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-main">
+        <div>
+          <span class="eyebrow">بداية منظمة من الصفر</span>
+          <h1>من الحروف إلى أول محادثة يابانية بثقة.</h1>
+        </div>
+
+        <p class="lead">
+          منصة تدريب عربية لتعلم الهيراغانا والكاتاكانا والكلمات اليومية مع بطاقات نطق واختبار سريع وتقدم يومي محفوظ على جهازك.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#kana">ابدأ بالحروف</a>
+          <a class="btn secondary" href="#quiz">اختبار سريع</a>
+        </div>
+
+        <div class="hero-stats" aria-label="مؤشرات التعلم">
+          <div class="stat">
+            <strong>46</strong>
+            <span>حرفًا أساسيًا لكل نظام كتابة</span>
+          </div>
+          <div class="stat">
+            <strong>24</strong>
+            <span>كلمة يومية مع النطق</span>
+          </div>
+          <div class="stat">
+            <strong>8</strong>
+            <span>أسئلة في جولة الاختبار</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-scene" aria-label="مشهد بصري لتعلم اليابانية">
+        <canvas id="japanScene"></canvas>
+        <div class="scene-badge">
+          <strong lang="ja">日本語</strong>
+          <span>تعلم بصري وتفاعلي</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lessons">
+      <div class="section-head">
+        <div>
+          <h2>مسار الدروس</h2>
+          <p>خطوات قصيرة مناسبة للمذاكرة اليومية.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="lesson-card">
+          <div class="lesson-top">
+            <span class="lesson-icon" lang="ja">あ</span>
+            <span class="level-tag">مبتدئ</span>
+          </div>
+          <h3>الهيراغانا</h3>
+          <p>تعرّف على الحروف الأساسية وحركات النطق الأولى.</p>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>التقدم</span><span>35%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:35%"></div></div>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-top">
+            <span class="lesson-icon" lang="ja">カ</span>
+            <span class="level-tag">مبتدئ</span>
+          </div>
+          <h3>الكاتاكانا</h3>
+          <p>نظام الكلمات الأجنبية والأسماء والأصوات الحديثة.</p>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>التقدم</span><span>20%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:20%"></div></div>
+          </div>
+        </article>
+
+        <article class="lesson-card">
+          <div class="lesson-top">
+            <span class="lesson-icon" lang="ja">会</span>
+            <span class="level-tag">يومي</span>
+          </div>
+          <h3>محادثات قصيرة</h3>
+          <p>تحيات، تعارف، طلبات بسيطة، وجمل جاهزة للاستخدام.</p>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>التقدم</span><span>48%</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:48%"></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section learning-board" id="kana">
+      <div class="panel">
+        <div class="kana-toolbar">
+          <h2>لوحة الكانا</h2>
+          <div class="segmented" aria-label="اختيار نظام الحروف">
+            <button class="active" type="button" data-kana-mode="hiragana">هيراغانا</button>
+            <button type="button" data-kana-mode="katakana">كاتاكانا</button>
+          </div>
+        </div>
+        <div class="kana-grid" id="kanaGrid" aria-live="polite"></div>
+      </div>
+
+      <div class="panel phrase-card">
+        <h2>عبارة اليوم</h2>
+        <div class="phrase-display">
+          <strong class="phrase-jp" id="phraseJp" lang="ja">こんにちは</strong>
+          <span class="phrase-romaji" id="phraseRomaji">konnichiwa</span>
+          <p class="phrase-ar" id="phraseAr">مرحبًا</p>
+        </div>
+        <div class="phrase-controls">
+          <button class="btn primary" type="button" id="speakPhrase">استمع</button>
+          <button class="btn secondary" type="button" id="nextPhrase">عبارة جديدة</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="words">
+      <div class="section-head">
+        <div>
+          <h2>كلمات أساسية</h2>
+          <p>مجموعة مفردات متنوعة للبداية مع بحث وتصنيف سريع.</p>
+        </div>
+      </div>
+      <div class="tool-row">
+        <input class="search-input" id="wordSearch" type="search" placeholder="ابحث بالعربية أو الرومانية أو اليابانية" />
+        <select class="filter-select" id="wordFilter" aria-label="تصنيف الكلمات">
+          <option value="all">كل التصنيفات</option>
+        </select>
+      </div>
+      <div class="word-grid" id="wordGrid"></div>
+    </section>
+
+    <section class="section" id="trainer">
+      <div class="section-head">
+        <div>
+          <h2>مدرب البطاقات</h2>
+          <p>اقلب البطاقة، استمع للكلمة، وانتقل بين المفردات بسرعة.</p>
+        </div>
+      </div>
+
+      <div class="trainer-layout">
+        <div class="panel">
+          <button class="flashcard" id="flashcard" type="button" aria-label="اقلب بطاقة الكلمة">
+            <span class="flash-face flash-front">
+              <span class="level-tag" id="flashTag">اسم</span>
+              <strong class="flash-jp" id="flashJp" lang="ja">水</strong>
+              <span class="flash-romaji" id="flashRomaji">mizu</span>
+              <span class="flash-hint">اضغط على البطاقة لرؤية المعنى</span>
+            </span>
+            <span class="flash-face flash-back">
+              <span class="level-tag">المعنى</span>
+              <strong class="flash-meaning" id="flashAr">ماء</strong>
+              <span class="flash-hint" id="flashHint">كرر الكلمة بصوت واضح ثلاث مرات.</span>
+            </span>
+          </button>
+          <div class="flash-footer">
+            <span id="flashCounter">1 من 24</span>
+            <span>من إنتاج سمير</span>
+          </div>
+          <div class="phrase-controls" style="margin-top:12px">
+            <button class="btn secondary" type="button" id="prevFlash">السابق</button>
+            <button class="btn primary" type="button" id="speakFlash">استمع</button>
+            <button class="btn secondary" type="button" id="nextFlash">التالي</button>
+          </div>
+        </div>
+
+        <div class="study-notes">
+          <div class="study-note">
+            <strong>طريقة مذاكرة سريعة</strong>
+            <span>انظر إلى الكلمة اليابانية أولًا، قل النطق، ثم اقلب البطاقة وتحقق من المعنى.</span>
+          </div>
+          <div class="study-note">
+            <strong>نظام الثلاث مرات</strong>
+            <span>إذا أخطأت في كلمة، كررها ثلاث مرات واكتبها مرة واحدة قبل الانتقال.</span>
+          </div>
+          <div class="study-note">
+            <strong>ربط بصري</strong>
+            <span>اربط كل كلمة بصورة ذهنية قصيرة حتى يسهل تذكرها في المحادثة.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="grammar">
+      <div class="section-head">
+        <div>
+          <h2>قواعد صغيرة</h2>
+          <p>أربع نقاط أساسية تساعدك على فهم الجمل اليابانية الأولى.</p>
+        </div>
+      </div>
+
+      <div class="grammar-grid">
+        <article class="grammar-card">
+          <span class="grammar-symbol" lang="ja">は</span>
+          <h3>أداة الموضوع</h3>
+          <p>تأتي بعد الشيء الذي تتحدث عنه، وغالبًا تنطق "wa" داخل الجملة.</p>
+          <div class="grammar-example"><span lang="ja">私はサミルです</span><br />أنا سمير.</div>
+        </article>
+        <article class="grammar-card">
+          <span class="grammar-symbol" lang="ja">を</span>
+          <h3>أداة المفعول</h3>
+          <p>توضح الشيء الذي يقع عليه الفعل مثل الأكل أو القراءة.</p>
+          <div class="grammar-example"><span lang="ja">本を読みます</span><br />أقرأ كتابًا.</div>
+        </article>
+        <article class="grammar-card">
+          <span class="grammar-symbol" lang="ja">に</span>
+          <h3>المكان أو الاتجاه</h3>
+          <p>تستخدم مع الذهاب إلى مكان أو تحديد وقت معين.</p>
+          <div class="grammar-example"><span lang="ja">学校に行きます</span><br />أذهب إلى المدرسة.</div>
+        </article>
+        <article class="grammar-card">
+          <span class="grammar-symbol" lang="ja">の</span>
+          <h3>الملكية والربط</h3>
+          <p>تربط بين كلمتين بمعنى ملكية أو وصف قريب.</p>
+          <div class="grammar-example"><span lang="ja">私の本</span><br />كتابي.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="quiz">
+      <div class="section-head">
+        <div>
+          <h2>اختبار سريع</h2>
+          <p>ثمانية أسئلة من الكلمات والعبارات.</p>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="quiz-card">
+          <div class="quiz-question">
+            <span class="jp" id="quizPrompt" lang="ja">ありがとう</span>
+            <span id="quizCounter">السؤال 1 من 8</span>
+          </div>
+          <div class="answers" id="answers"></div>
+          <div class="phrase-controls">
+            <button class="btn primary" type="button" id="nextQuestion">السؤال التالي</button>
+            <button class="btn secondary" type="button" id="resetQuiz">إعادة</button>
+          </div>
+        </div>
+
+        <aside class="score-panel">
+          <h2>نتيجتك</h2>
+          <div class="score-number" id="scoreNumber">0</div>
+          <p class="phrase-ar" id="scoreText">جاهز لجولة جديدة.</p>
+          <div class="score-meta">
+            <span>أفضل نتيجة محفوظة: <strong id="bestScore">0 من 8</strong></span>
+            <span>حاول أن تصل إلى 7 من 8 قبل الانتقال لدرس جديد.</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>الجولة</span><span id="quizProgressText">0%</span></div>
+            <div class="progress-track"><div class="progress-fill" id="quizProgress" style="width:0%"></div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="plan">
+      <div class="section-head">
+        <div>
+          <h2>خطة اليوم</h2>
+          <p>قائمة مختصرة تحفظ تقدمك محليًا.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="plan-summary">
+          <div>
+            <strong id="planPercent">0%</strong>
+            <span>من خطة اليوم مكتملة.</span>
+          </div>
+          <div class="progress-wrap" style="min-width:180px">
+            <div class="progress-track"><div class="progress-fill" id="planProgress" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="daily-list" id="dailyList">
+          <div class="daily-item">
+            <label><input type="checkbox" data-task="kana10" /> مراجعة 10 حروف من الكانا</label>
+            <span class="level-tag">5 دقائق</span>
+          </div>
+          <div class="daily-item">
+            <label><input type="checkbox" data-task="words8" /> حفظ 8 كلمات جديدة</label>
+            <span class="level-tag">8 دقائق</span>
+          </div>
+          <div class="daily-item">
+            <label><input type="checkbox" data-task="phrase3" /> تكرار 3 عبارات بصوت واضح</label>
+            <span class="level-tag">7 دقائق</span>
+          </div>
+          <div class="daily-item">
+            <label><input type="checkbox" data-task="quiz" /> إنهاء جولة الاختبار</label>
+            <span class="level-tag">4 دقائق</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>تعلم اليابانية | <strong>من إنتاج سمير</strong></span>
+      <span lang="ja">継続は力なり</span>
+    </footer>
+  </main>
+
+  <script>
+    const kanaSets = {
+      hiragana: [
+        ["あ", "a"], ["い", "i"], ["う", "u"], ["え", "e"], ["お", "o"],
+        ["か", "ka"], ["き", "ki"], ["く", "ku"], ["け", "ke"], ["こ", "ko"],
+        ["さ", "sa"], ["し", "shi"], ["す", "su"], ["せ", "se"], ["そ", "so"],
+        ["た", "ta"], ["ち", "chi"], ["つ", "tsu"], ["て", "te"], ["と", "to"],
+        ["な", "na"], ["に", "ni"], ["ぬ", "nu"], ["ね", "ne"], ["の", "no"],
+        ["は", "ha"], ["ひ", "hi"], ["ふ", "fu"], ["へ", "he"], ["ほ", "ho"],
+        ["ま", "ma"], ["み", "mi"], ["む", "mu"], ["め", "me"], ["も", "mo"],
+        ["や", "ya"], ["ゆ", "yu"], ["よ", "yo"],
+        ["ら", "ra"], ["り", "ri"], ["る", "ru"], ["れ", "re"], ["ろ", "ro"],
+        ["わ", "wa"], ["を", "wo"], ["ん", "n"]
+      ],
+      katakana: [
+        ["ア", "a"], ["イ", "i"], ["ウ", "u"], ["エ", "e"], ["オ", "o"],
+        ["カ", "ka"], ["キ", "ki"], ["ク", "ku"], ["ケ", "ke"], ["コ", "ko"],
+        ["サ", "sa"], ["シ", "shi"], ["ス", "su"], ["セ", "se"], ["ソ", "so"],
+        ["タ", "ta"], ["チ", "chi"], ["ツ", "tsu"], ["テ", "te"], ["ト", "to"],
+        ["ナ", "na"], ["ニ", "ni"], ["ヌ", "nu"], ["ネ", "ne"], ["ノ", "no"],
+        ["ハ", "ha"], ["ヒ", "hi"], ["フ", "fu"], ["ヘ", "he"], ["ホ", "ho"],
+        ["マ", "ma"], ["ミ", "mi"], ["ム", "mu"], ["メ", "me"], ["モ", "mo"],
+        ["ヤ", "ya"], ["ユ", "yu"], ["ヨ", "yo"],
+        ["ラ", "ra"], ["リ", "ri"], ["ル", "ru"], ["レ", "re"], ["ロ", "ro"],
+        ["ワ", "wa"], ["ヲ", "wo"], ["ン", "n"]
+      ]
+    };
+
+    const phrases = [
+      { jp: "こんにちは", romaji: "konnichiwa", ar: "مرحبًا" },
+      { jp: "ありがとうございます", romaji: "arigatou gozaimasu", ar: "شكرًا جزيلًا" },
+      { jp: "はじめまして", romaji: "hajimemashite", ar: "تشرفت بمعرفتك" },
+      { jp: "お元気ですか", romaji: "ogenki desu ka", ar: "كيف حالك؟" },
+      { jp: "お願いします", romaji: "onegaishimasu", ar: "من فضلك" },
+      { jp: "すみません", romaji: "sumimasen", ar: "عذرًا" }
+    ];
+
+    const words = [
+      { jp: "水", romaji: "mizu", ar: "ماء", tag: "اسم" },
+      { jp: "火", romaji: "hi", ar: "نار", tag: "اسم" },
+      { jp: "山", romaji: "yama", ar: "جبل", tag: "اسم" },
+      { jp: "本", romaji: "hon", ar: "كتاب", tag: "اسم" },
+      { jp: "人", romaji: "hito", ar: "شخص", tag: "اسم" },
+      { jp: "友達", romaji: "tomodachi", ar: "صديق", tag: "حياة" },
+      { jp: "学校", romaji: "gakkou", ar: "مدرسة", tag: "مكان" },
+      { jp: "先生", romaji: "sensei", ar: "أستاذ", tag: "شخص" },
+      { jp: "食べる", romaji: "taberu", ar: "يأكل", tag: "فعل" },
+      { jp: "見る", romaji: "miru", ar: "يرى", tag: "فعل" },
+      { jp: "行く", romaji: "iku", ar: "يذهب", tag: "فعل" },
+      { jp: "大きい", romaji: "ookii", ar: "كبير", tag: "صفة" },
+      { jp: "小さい", romaji: "chiisai", ar: "صغير", tag: "صفة" },
+      { jp: "新しい", romaji: "atarashii", ar: "جديد", tag: "صفة" },
+      { jp: "古い", romaji: "furui", ar: "قديم", tag: "صفة" },
+      { jp: "朝", romaji: "asa", ar: "صباح", tag: "وقت" },
+      { jp: "夜", romaji: "yoru", ar: "ليل", tag: "وقت" },
+      { jp: "今日", romaji: "kyou", ar: "اليوم", tag: "وقت" },
+      { jp: "駅", romaji: "eki", ar: "محطة", tag: "مكان" },
+      { jp: "家", romaji: "ie", ar: "منزل", tag: "مكان" },
+      { jp: "ご飯", romaji: "gohan", ar: "أرز أو وجبة", tag: "طعام" },
+      { jp: "お茶", romaji: "ocha", ar: "شاي", tag: "طعام" },
+      { jp: "買う", romaji: "kau", ar: "يشتري", tag: "فعل" },
+      { jp: "書く", romaji: "kaku", ar: "يكتب", tag: "فعل" }
+    ];
+
+    const quizItems = [
+      { jp: "ありがとう", answer: "شكرًا", choices: ["شكرًا", "وداعًا", "كتاب", "مدرسة"] },
+      { jp: "水", answer: "ماء", choices: ["ماء", "نار", "جبل", "شخص"] },
+      { jp: "先生", answer: "أستاذ", choices: ["صديق", "أستاذ", "طالب", "كتاب"] },
+      { jp: "おはよう", answer: "صباح الخير", choices: ["مساء الخير", "صباح الخير", "عذرًا", "نعم"] },
+      { jp: "猫", answer: "قطة", choices: ["كلب", "قطة", "طعام", "باب"] },
+      { jp: "学校", answer: "مدرسة", choices: ["منزل", "مدينة", "مدرسة", "مقهى"] },
+      { jp: "行く", answer: "يذهب", choices: ["يأكل", "يرى", "يكتب", "يذهب"] },
+      { jp: "すみません", answer: "عذرًا", choices: ["عذرًا", "مرحبًا", "جميل", "سريع"] }
+    ];
+
+    let phraseIndex = 0;
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const kanaGrid = document.getElementById("kanaGrid");
+    const phraseJp = document.getElementById("phraseJp");
+    const phraseRomaji = document.getElementById("phraseRomaji");
+    const phraseAr = document.getElementById("phraseAr");
+    const wordGrid = document.getElementById("wordGrid");
+    const quizPrompt = document.getElementById("quizPrompt");
+    const quizCounter = document.getElementById("quizCounter");
+    const answers = document.getElementById("answers");
+    const scoreNumber = document.getElementById("scoreNumber");
+    const scoreText = document.getElementById("scoreText");
+    const quizProgress = document.getElementById("quizProgress");
+    const quizProgressText = document.getElementById("quizProgressText");
+    const bestScore = document.getElementById("bestScore");
+    const wordSearch = document.getElementById("wordSearch");
+    const wordFilter = document.getElementById("wordFilter");
+    const flashcard = document.getElementById("flashcard");
+    const flashTag = document.getElementById("flashTag");
+    const flashJp = document.getElementById("flashJp");
+    const flashRomaji = document.getElementById("flashRomaji");
+    const flashAr = document.getElementById("flashAr");
+    const flashHint = document.getElementById("flashHint");
+    const flashCounter = document.getElementById("flashCounter");
+    const planPercent = document.getElementById("planPercent");
+    const planProgress = document.getElementById("planProgress");
+    let filteredWords = [...words];
+    let flashIndex = 0;
+
+    function speakJapanese(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ja-JP";
+      utterance.rate = 0.82;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function renderKana(mode = "hiragana") {
+      kanaGrid.innerHTML = "";
+      kanaSets[mode].forEach(([char, romaji]) => {
+        const button = document.createElement("button");
+        button.className = "kana-tile";
+        button.type = "button";
+        button.innerHTML = `<span class="kana-char" lang="ja">${char}</span><span class="kana-romaji">${romaji}</span>`;
+        button.addEventListener("click", () => speakJapanese(char));
+        kanaGrid.appendChild(button);
+      });
+    }
+
+    function setPhrase(index) {
+      const phrase = phrases[index];
+      phraseJp.textContent = phrase.jp;
+      phraseRomaji.textContent = phrase.romaji;
+      phraseAr.textContent = phrase.ar;
+    }
+
+    function renderWords(list = filteredWords) {
+      if (!list.length) {
+        wordGrid.innerHTML = `<div class="empty-state">لا توجد كلمات مطابقة للبحث الحالي.</div>`;
+        return;
+      }
+
+      wordGrid.innerHTML = list.map((word) => `
+        <article class="word-card">
+          <div class="word-meta">
+            <span class="level-tag">${word.tag}</span>
+            <span>${word.romaji}</span>
+          </div>
+          <strong class="word-jp" lang="ja">${word.jp}</strong>
+          <p class="word-ar">${word.ar}</p>
+          <button class="btn secondary" type="button" data-speak="${word.jp}">استمع</button>
+        </article>
+      `).join("");
+
+      wordGrid.querySelectorAll("[data-speak]").forEach((button) => {
+        button.addEventListener("click", () => speakJapanese(button.dataset.speak));
+      });
+    }
+
+    function setupWordTools() {
+      const tags = [...new Set(words.map((word) => word.tag))];
+      tags.forEach((tag) => {
+        const option = document.createElement("option");
+        option.value = tag;
+        option.textContent = tag;
+        wordFilter.appendChild(option);
+      });
+
+      wordSearch.addEventListener("input", filterWords);
+      wordFilter.addEventListener("change", filterWords);
+    }
+
+    function filterWords() {
+      const query = wordSearch.value.trim().toLowerCase();
+      const tag = wordFilter.value;
+      filteredWords = words.filter((word) => {
+        const matchesTag = tag === "all" || word.tag === tag;
+        const searchText = `${word.jp} ${word.romaji} ${word.ar} ${word.tag}`.toLowerCase();
+        return matchesTag && searchText.includes(query);
+      });
+      flashIndex = 0;
+      renderWords();
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const source = filteredWords.length ? filteredWords : words;
+      const word = source[flashIndex % source.length];
+      flashcard.classList.remove("show-back");
+      flashTag.textContent = word.tag;
+      flashJp.textContent = word.jp;
+      flashRomaji.textContent = word.romaji;
+      flashAr.textContent = word.ar;
+      flashHint.textContent = `النطق: ${word.romaji}`;
+      flashCounter.textContent = `${flashIndex + 1} من ${source.length}`;
+    }
+
+    function moveFlashcard(step) {
+      const source = filteredWords.length ? filteredWords : words;
+      flashIndex = (flashIndex + step + source.length) % source.length;
+      renderFlashcard();
+    }
+
+    function renderQuiz() {
+      const item = quizItems[currentQuestion];
+      answered = false;
+      quizPrompt.textContent = item.jp;
+      quizCounter.textContent = `السؤال ${currentQuestion + 1} من ${quizItems.length}`;
+      answers.innerHTML = "";
+      item.choices.forEach((choice) => {
+        const button = document.createElement("button");
+        button.className = "answer-btn";
+        button.type = "button";
+        button.textContent = choice;
+        button.addEventListener("click", () => chooseAnswer(button, choice, item.answer));
+        answers.appendChild(button);
+      });
+      updateProgress();
+    }
+
+    function chooseAnswer(button, choice, answer) {
+      if (answered) return;
+      answered = true;
+      const buttons = answers.querySelectorAll(".answer-btn");
+      buttons.forEach((btn) => {
+        btn.disabled = true;
+        if (btn.textContent === answer) btn.classList.add("correct");
+      });
+      if (choice === answer) {
+        score += 1;
+        scoreText.textContent = "إجابة صحيحة.";
+      } else {
+        button.classList.add("wrong");
+        scoreText.textContent = `الإجابة الصحيحة: ${answer}`;
+      }
+      scoreNumber.textContent = score;
+      updateBestScore();
+      if (currentQuestion === quizItems.length - 1) {
+        markDailyTask("quiz", true);
+      }
+      speakJapanese(quizItems[currentQuestion].jp);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answeredCount = answered ? currentQuestion + 1 : currentQuestion;
+      const percent = Math.round((answeredCount / quizItems.length) * 100);
+      quizProgress.style.width = `${percent}%`;
+      quizProgressText.textContent = `${percent}%`;
+    }
+
+    function updateBestScore() {
+      const key = "samirJapaneseBestScore";
+      const saved = Number(localStorage.getItem(key) || 0);
+      const nextBest = Math.max(saved, score);
+      localStorage.setItem(key, String(nextBest));
+      bestScore.textContent = `${nextBest} من ${quizItems.length}`;
+    }
+
+    function nextQuestion() {
+      if (currentQuestion < quizItems.length - 1) {
+        currentQuestion += 1;
+        renderQuiz();
+        return;
+      }
+      scoreText.textContent = `انتهت الجولة: ${score} من ${quizItems.length}.`;
+      quizProgress.style.width = "100%";
+      quizProgressText.textContent = "100%";
+      markDailyTask("quiz", true);
+    }
+
+    function resetQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      answered = false;
+      scoreNumber.textContent = "0";
+      scoreText.textContent = "جاهز لجولة جديدة.";
+      renderQuiz();
+    }
+
+    function markDailyTask(task, checked) {
+      const checkbox = document.querySelector(`[data-task="${task}"]`);
+      if (!checkbox) return;
+      checkbox.checked = checked;
+      checkbox.dispatchEvent(new Event("change"));
+    }
+
+    function setupDailyPlan() {
+      const key = "samirJapaneseDailyPlan";
+      const saved = JSON.parse(localStorage.getItem(key) || "{}");
+      document.querySelectorAll("[data-task]").forEach((checkbox) => {
+        checkbox.checked = Boolean(saved[checkbox.dataset.task]);
+        checkbox.addEventListener("change", () => {
+          saved[checkbox.dataset.task] = checkbox.checked;
+          localStorage.setItem(key, JSON.stringify(saved));
+          updateDailyProgress();
+        });
+      });
+      updateDailyProgress();
+    }
+
+    function updateDailyProgress() {
+      const tasks = [...document.querySelectorAll("[data-task]")];
+      const done = tasks.filter((checkbox) => checkbox.checked).length;
+      const percent = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+      planPercent.textContent = `${percent}%`;
+      planProgress.style.width = `${percent}%`;
+    }
+
+    function drawScene() {
+      const canvas = document.getElementById("japanScene");
+      const context = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * ratio));
+      canvas.height = Math.max(1, Math.floor(rect.height * ratio));
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const width = rect.width;
+      const height = rect.height;
+      const sky = context.createLinearGradient(0, 0, 0, height);
+      sky.addColorStop(0, "#dff4fb");
+      sky.addColorStop(0.55, "#f8fbff");
+      sky.addColorStop(1, "#e7edf7");
+      context.fillStyle = sky;
+      context.fillRect(0, 0, width, height);
+
+      context.fillStyle = "#d94848";
+      context.beginPath();
+      context.arc(width * 0.76, height * 0.2, Math.min(width, height) * 0.1, 0, Math.PI * 2);
+      context.fill();
+
+      context.fillStyle = "#cbd6e6";
+      context.beginPath();
+      context.moveTo(width * 0.18, height * 0.78);
+      context.lineTo(width * 0.46, height * 0.28);
+      context.lineTo(width * 0.72, height * 0.78);
+      context.closePath();
+      context.fill();
+
+      context.fillStyle = "#eef6fb";
+      context.beginPath();
+      context.moveTo(width * 0.39, height * 0.42);
+      context.lineTo(width * 0.46, height * 0.28);
+      context.lineTo(width * 0.54, height * 0.43);
+      context.lineTo(width * 0.49, height * 0.39);
+      context.lineTo(width * 0.45, height * 0.45);
+      context.closePath();
+      context.fill();
+
+      context.fillStyle = "#0f766e";
+      context.fillRect(0, height * 0.78, width, height * 0.22);
+      context.fillStyle = "rgba(255,255,255,0.22)";
+      for (let i = 0; i < 7; i += 1) {
+        context.beginPath();
+        context.arc(width * (0.08 + i * 0.15), height * 0.84, width * 0.06, 0, Math.PI * 2);
+        context.fill();
+      }
+
+      context.fillStyle = "#b93030";
+      context.fillRect(width * 0.12, height * 0.48, width * 0.025, height * 0.32);
+      context.fillRect(width * 0.28, height * 0.48, width * 0.025, height * 0.32);
+      context.fillRect(width * 0.1, height * 0.43, width * 0.23, height * 0.045);
+      context.fillRect(width * 0.08, height * 0.39, width * 0.27, height * 0.045);
+      context.fillStyle = "#101828";
+      context.fillRect(width * 0.1, height * 0.49, width * 0.23, height * 0.018);
+
+      drawStudyCard(context, width * 0.55, height * 0.5, width * 0.26, height * 0.2, "あ", "a");
+      drawStudyCard(context, width * 0.68, height * 0.62, width * 0.24, height * 0.18, "日", "nichi");
+      drawStudyCard(context, width * 0.43, height * 0.66, width * 0.22, height * 0.17, "水", "mizu");
+
+      context.font = "700 18px Segoe UI, Arial";
+      context.fillStyle = "rgba(16,24,40,0.68)";
+      context.fillText("SAMIR", width * 0.72, height * 0.92);
+    }
+
+    function drawStudyCard(context, x, y, width, height, char, romaji) {
+      context.save();
+      context.shadowColor = "rgba(16,24,40,0.2)";
+      context.shadowBlur = 20;
+      context.shadowOffsetY = 10;
+      context.fillStyle = "rgba(255,255,255,0.92)";
+      roundRect(context, x, y, width, height, 8);
+      context.fill();
+      context.shadowColor = "transparent";
+      context.strokeStyle = "rgba(216,221,231,0.9)";
+      context.stroke();
+      context.fillStyle = "#172033";
+      context.font = `700 ${Math.max(36, height * 0.42)}px serif`;
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.fillText(char, x + width / 2, y + height * 0.44);
+      context.fillStyle = "#087f8c";
+      context.font = "800 14px Segoe UI, Arial";
+      context.fillText(romaji, x + width / 2, y + height * 0.78);
+      context.restore();
+    }
+
+    function roundRect(context, x, y, width, height, radius) {
+      const r = Math.min(radius, width / 2, height / 2);
+      context.beginPath();
+      context.moveTo(x + r, y);
+      context.arcTo(x + width, y, x + width, y + height, r);
+      context.arcTo(x + width, y + height, x, y + height, r);
+      context.arcTo(x, y + height, x, y, r);
+      context.arcTo(x, y, x + width, y, r);
+      context.closePath();
+    }
+
+    document.querySelectorAll("[data-kana-mode]").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll("[data-kana-mode]").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        renderKana(button.dataset.kanaMode);
+      });
+    });
+
+    document.getElementById("speakPhrase").addEventListener("click", () => speakJapanese(phrases[phraseIndex].jp));
+    document.getElementById("nextPhrase").addEventListener("click", () => {
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      setPhrase(phraseIndex);
+      speakJapanese(phrases[phraseIndex].jp);
+    });
+    document.getElementById("nextQuestion").addEventListener("click", nextQuestion);
+    document.getElementById("resetQuiz").addEventListener("click", resetQuiz);
+    flashcard.addEventListener("click", () => flashcard.classList.toggle("show-back"));
+    document.getElementById("prevFlash").addEventListener("click", () => moveFlashcard(-1));
+    document.getElementById("nextFlash").addEventListener("click", () => moveFlashcard(1));
+    document.getElementById("speakFlash").addEventListener("click", () => {
+      const source = filteredWords.length ? filteredWords : words;
+      speakJapanese(source[flashIndex % source.length].jp);
+    });
+    window.addEventListener("resize", drawScene);
+
+    renderKana();
+    setPhrase(0);
+    setupWordTools();
+    renderWords();
+    renderFlashcard();
+    renderQuiz();
+    updateBestScore();
+    setupDailyPlan();
+    drawScene();
+  </script>
+</body>
+</html>
